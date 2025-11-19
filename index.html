@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Newspaper</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="styles.css">
+    <style>
+
+    </style>
+</head>
+
+<body>
+
+
+    <!-- Header Section -->
+    <header>
+        <h1>Daily Newspaper</h1>
+        <p>Breaking news, analysis, and stories from around the world</p>
+        <button id="login"><a href="./login.html">Login</a></button>
+        <button id="darkBtn" class="btn toggle" title="Toggle dark mode">🌙</button>
+    </header>
+
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="container1">
+            <a href="https://www.bbc.com//world">World</a>
+            <a href="https://www.bbc.com//business">Business</a>
+            <a href="https://www.bbc.com//home">Home</a>
+            <a href="https://www.bbc.com//politics">Politics</a>
+            <a href="https://www.bbc.com//Innovation">Innovation</a>
+            <a href="https://www.bbc.com//Culture">Culture</a>
+            <a href="https://www.bbc.com//discover">discover</a>
+            <a href="https://www.bbc.com//Arts">Arts</a>
+            <a href="https://www.bbc.com//Audio">Audio</a>
+            <a href="https://www.bbc.com//Earth">Earth</a>
+            <a href="https://www.bbc.com//Video">Video</a>
+            <a href="https://www.bbc.com//weather">Weather</a>
+            <a href="https://www.bbc.com//Live">Live</a>
+            <a href="https://www.bbc.com//Travel">Travel</a>
+            <!-- dropdown -->
+            <select onchange="if (this.value) window.location.href = this.value;">
+                <option value="">More</option>
+                <option value="https://www.bbc.com/sports">Sports</option>
+                <option value="https://www.cnbc.com/technology/">Tech</option>
+                <option value="https://www.bbc.com/news">News</option>
+            </select>
+        </div>
+    </nav>
+
+
+    <style>
+
+    </style>
+
+
+    <main class="container">
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start">
+
+            <article>
+                <div class="article-hero">
+                    <img src="./assest/img1.jpg" alt="hero">
+                </div>
+
+                <h1 style="font-family:var(--serif);font-size:34px;margin:18px 0 6px;">
+                    Markets climb as optimism returns to Asia
+                </h1>
+
+                <div class="article-meta">By Staff Reporter · Nov 15, 2025 · Business</div>
+
+                <div class="article-body">
+                    <div class="primary-text">
+                        <p>Markets across Asia rallied this morning, building on gains seen overnight following
+                            stronger-than-expected corporate earnings in several large-cap companies. Investors cheered
+                            a
+                            series of reassuring economic indicators pointing toward steady consumer demand.</p>
+                        <hr>
+                        <p id="ptag1">“We’re seeing rotation back into growth sectors after weeks of conservative
+                            positioning,” said a
+                            portfolio manager at a Tokyo investment firm. “The combination of positive earnings and
+                            improved
+                            trade sentiment has been the key driver today.”</p>
+                        <hr>
+                        <p>Technology stocks led the charge, with major players reporting robust quarterly results that
+                            exceeded analyst expectations. Semiconductor manufacturers and software companies saw
+                            particularly
+                            strong performance, while consumer electronics companies were also up.</p>
+                    </div>
+
+                    <hr>
+                    <div class="secondary-text">
+
+                        <p id="ptag2">Analysts say the rally may continue if policy makers maintain supportive measures
+                            and
+                            inflationary pressures remain contained. Still, risks remain — namely geopolitical tensions
+                            and
+                            supply chain uncertainties that could weigh on markets later in the quarter.</p>
+                        <hr>
+                        <p id="ptag3">The Nikkei 225, Japan’s main market, rallied 1.3% to 3,400. The S&P/ASX 200,
+                            Australia’squickly
+                            benchmark, climbed 0.9%, while South Korea’s KOSPI added 1.1%. In China, the Shanghai
+                            Composite
+                            rose 0.7% amid optimism around upcoming economic data releases.</p>
+                        <hr>
+
+                        <p>In the U.S., the Dow Jones Industrial Average gained 0.4%, while the S&P 500 rose 0.6%.</p>
+                        <hr>
+                        <p>The Dow Jones Industrial Average gained 0.4%, while the S&P 500 rose 0.6%.created by <a
+                                href="https://www.bbc.com/">BBC</a></p>
+                    </div>
+                </div>
+
+            </article>
+
+            <aside class="right">
+                <div class="widget">
+                    <h4>Latest</h4>
+                    <div class="trending-item">
+                        <img src="./assest/3.avif" alt="">
+                        <div>
+                            <div class="t-title">Startups attract record funding</div>
+                            <div class="t-meta">Business · 2h</div>
+                        </div>
+                    </div>
+                    <div class="trending-item">
+                        <img src="./assest/2.avif" alt="">
+                        <div>
+                            <div class="t-title">Cultural festival expands</div>
+                            <div class="t-meta">Culture · 6h</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h4>Subscribe</h4>
+                    <p style="color:var(--muted);font-size:14px">Get daily headlines in your inbox.</p>
+                    <button
+                        style="padding:10px 14px;border-radius:6px;border:0;background:#111;color:#fff;cursor:pointer">Subscribe</button>
+                </div>
+
+                <div class="widget">
+                    <h4>Popular</h4>
+                    <div class="trending-item">
+                        <img src="./assest/7.avif" alt="">
+                        <div>
+                            <div class="t-title">Markets: tech leads gains</div>
+                            <div class="t-meta">Business · 3h ago</div>
+                        </div>
+                    </div>
+                    <div class="trending-item">
+                        <img src="./assest/8.avif" alt="">
+                        <div>
+                            <div class="t-title">Festival draws record visitors</div>
+                            <div class="t-meta">Life · 5h ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h4>Editor's picks</h4>
+                    <div class="trending-item">
+                        <img src="./assest/9.avif" alt="">
+                        <div>
+                            <div class="t-title">How Japan's startups are attracting global VC</div>
+                            <div class="t-meta">Business · 2h ago</div>
+                        </div>
+                    </div>
+                    <div class="trending-item">
+                        <img src="./assest/photo-1761850648640-2ee5870ee883.avif" alt="">
+                        <div>
+                            <div class="t-title">New museum opens in Kyoto</div>
+                            <div class="t-meta">Culture · 5h ago</div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </aside>
+
+        </div>
+
+        <div class="section">
+            <div class="card1">
+                <div class="item1">
+                    <div class="card" style="width: 18rem;">
+                        <a
+                            href="https://unsplash.com/photos/pedestrians-crossing-street-with-trams-and-bus-HCGthSC2W-E">
+                            <img src="./assest/14.avif" class="card-img-top" alt="...">
+                        </a>
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk
+                                of the card’s content.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="item2">
+                    <div class="card" style="width: 18rem;">
+                        <a
+                            href="https://unsplash.com/photos/crowded-shibuya-crossing-with-buses-and-buildings-c8xb_vOae9k">
+                            <img src="./assest/15.avif" class="card-img-top" alt="...">
+                        </a>
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk
+                                of the card’s content.</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="item3">
+                    <div class="card" style="width: 18rem;">
+                        <a
+                            href="https://unsplash.com/photos/man-in-white-polo-shirt-and-brown-hat-standing-on-green-grass-field-during-daytime-PFiwFy7q2ok">
+                            <img src="./assest/13.avif" class="card-img-top" alt="...">
+                        </a>
+
+
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk
+                                of the card’s content.</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="item4">
+                    <div class="card" style="width: 18rem;">
+                        <a
+                            href="https://unsplash.com/photos/african-american-woman-inspecting-freshly-harvested-golden-beets-in-community-communal-garden-KTGNJq7lfJY">
+                            <img src="./assest/12.avif" class="card-img-top" alt="...">
+                        </a>
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk
+                                of the card’s content.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item5">
+                    <div class="card" style="width: 18rem;">
+                        <a href="https://unsplash.com/photos/woman-using-a-laptop-in-a-field-5vVjIErxZlo">
+                            <img src="./assest/11.avif" class="card-img-top" alt="...">
+                        </a>
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk
+                                of the card’s content.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="text-content" style="padding: .5rem;">
+            <div class="item11" style="padding: .5rem;"> 
+                <h5>Small text</h5>
+                <p>Some quick example text to build on the card title and make up the bulk of the card’s content</p>
+                <p>create a new content in tamil language </p>
+            </div>
+            <div class="item12" style="padding: .5rem;">
+                <h5>mideum text</h5>
+                <p>Some quick example text to build on the card title and make up the bulk of the card’s content</p>
+                <p>create a new content in <a
+                        href="http://https://www.thehindu.com/news/national/kerala/kerala-government-tables-malayalam-language-bill-in-assembly/article70130488.ece">tamil</a>
+                    language </p>
+            </div>
+            <div class="item13" style="padding: .5rem;">
+                <h5>large text</h5>
+                <p>Some quick example text to build on the card title and make up the bulk of the card’s content</p>
+                <p>create a new content in <a
+                        href="http://https://www.thehindu.com/news/national/kerala/kerala-government-tables-malayalam-language-bill-in-assembly/article70130488.ece"
+                        target="_blank" rel="noopener noreferrer">malayalam</a> language </p>
+            </div>
+            <div class="item14" style="padding: .5rem;">
+                <h5>extra large text</h5>
+                <p>Some quick example text to build on the card title and make up the bulk of the card’s content</p>
+                <p>create a new content in <a href="">telugu</a> language </p>
+
+            </div>
+            <div class="item15" style="padding: .5rem;">
+                <h5>extra extra large text</h5>
+                <p>Some quick example text to build on the card title and make up the bulk of the card’s content</p>
+                <p>create a new content in <a href="" target="_blank" rel="noopener noreferrer">hindi</a> language </p>
+            </div>
+        </div>
+        <!-- 
+        <div class="sparo">
+            <div class="new-1">
+                box1
+            </div>
+            <div class="new-2">
+                box2
+            </div>
+            <div class="new-3">
+                box3
+            </div>
+            <div class="new-4">
+                box4
+            </div>
+            <div class="new-5">
+                box5
+            </div>
+            <div class="new-6">
+                box6
+            </div>
+            <div class="new-7">
+                box7
+            </div>
+        </div> -->
+
+
+        <footer>
+            © 2025 Nippon Daily — This page is an original layout based on newspaper patterns.
+        </footer>
+    </main>
+
+
+
+
+</body>
+<script src="mini-project.js"></script>
+
+<script>
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+</html>

@@ -1,0 +1,14 @@
+.navbar .btn,
+.navbar .form-control {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.navbar {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.dropdown-toggle {
+    line-height: normal !important;
+}

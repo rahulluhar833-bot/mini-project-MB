@@ -1,0 +1,56 @@
+<form id="form">
+  <div>
+    <label>Name</label>
+    <input type="text" id="name">
+    <small class="error"></small>
+  </div>
+
+  <div>
+    <label>Email</label>
+    <input type="email" id="email">
+    <small class="error"></small>
+  </div>
+
+  <div>
+    <label>Password</label>
+    <input type="password" id="password">
+    <small class="error"></small>
+  </div>
+
+  <button type="submit">Submit</button>
+</form>
+<script>
+    const form = document.getElementById("form");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  validate();
+});
+
+function validate() {
+  const name = document.getElementById("name");
+  const email = document.getElementById("email");
+  const password = document.getElementById("password");
+
+  // Clear errors
+  document.querySelectorAll(".error").forEach(e => e.textContent = "");
+
+  // Name
+  if (name.value.trim() === "") {
+    name.nextElementSibling.textContent = "Name is required";
+  }
+
+  // Email
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!regex.test(email.value)) {
+    email.nextElementSibling.textContent = "Enter a valid email";
+  }
+
+  // Password
+  if (password.value.length < 6) {
+    password.nextElementSibling.textContent = "Minimum 6 characters";
+  }
+}
+
+</script>

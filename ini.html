@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Daily — News</title>
+
+    <style>
+        /* styles.css - shared styles for homepage & article page */
+        :root {
+            --max-w: 1200px;
+            --muted: #6b6b6b;
+            --accent: #111;
+            --gap: 18px;
+            --card-bg: #fff;
+            --page-bg: #f6f6f6;
+            --container-padding: 20px;
+            --serif: "Georgia", "Times New Roman", serif;
+            --sans: "Segoe UI", Roboto, system-ui, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--sans);
+            background: var(--page-bg);
+            color: #111;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Top thin announcement bar */
+        .topbar {
+            background: #0b0b0b;
+            color: #fff;
+            font-size: 13px;
+            padding: 8px 0;
+            text-align: center;
+        }
+
+        /* Header / masthead */
+        .masthead {
+            background: #fff;
+            border-bottom: 1px solid #e6e6e6;
+        }
+
+        .mastrow {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 14px var(--container-padding);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            font-family: var(--serif);
+            font-weight: 700;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .tools {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* nav */
+        .site-nav {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            display: flex;
+            gap: 18px;
+            padding: 10px var(--container-padding);
+            overflow-x: auto;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+
+        .site-nav a {
+            text-decoration: none;
+            color: #222;
+            font-weight: 600;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+
+        .site-nav a:hover {
+            text-decoration: underline
+        }
+
+        /* Page container */
+        .container {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 22px var(--container-padding);
+        }
+
+        /* 3-column layout */
+        .page-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr 320px;
+            gap: var(--gap);
+            align-items: start;
+        }
+
+        /* left feature column */
+        .left-col .feature {
+            background: var(--card-bg);
+            padding: 14px;
+            border-radius: 6px;
+            box-shadow: 0 6px 18px rgba(15, 15, 15, 0.06);
+        }
+
+        .feature img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 4px
+        }
+
+        .feature h2 {
+            font-family: var(--serif);
+            font-size: 20px;
+            margin: 12px 0 6px
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        /* center column: main articles */
+        .center .lead {
+            background: var(--card-bg);
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .lead img {
+            width: 44%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 4px
+        }
+
+        .lead .lead-text h1 {
+            font-family: var(--serif);
+            font-size: 24px;
+            margin: 4px 0
+        }
+
+        .lead .lead-text p {
+            color: var(--muted);
+            font-size: 15px
+        }
+
+        /* grid of cards */
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 10px;
+            border-radius: 6px;
+            box-shadow: 0 6px 14px rgba(15, 15, 15, 0.04);
+        }
+
+        .card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 4px
+        }
+
+        .card h3 {
+            font-size: 17px;
+            margin: 8px 0
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        /* right sidebar */
+        .right .widget {
+            background: var(--card-bg);
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            box-shadow: 0 6px 18px rgba(15, 15, 15, 0.04);
+        }
+
+        .widget h4 {
+            margin: 0 0 8px;
+            font-size: 15px
+        }
+
+        .trending-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 8px 0;
+            border-top: 1px dashed #eee
+        }
+
+        .trending-item:first-child {
+            border-top: 0
+        }
+
+        .trending-item img {
+            width: 72px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 4px
+        }
+
+        .trending-item .t-title {
+            font-size: 14px;
+            font-weight: 600
+        }
+
+        .trending-item .t-meta {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        /* more sections */
+        .section-title {
+            font-family: var(--serif);
+            margin: 24px 0 12px;
+            font-size: 18px
+        }
+
+        /* footer */
+        footer {
+            margin-top: 26px;
+            padding: 24px var(--container-padding);
+            background: #fff;
+            border-top: 1px solid #e6e6e6;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        /* article page tweaks */
+        .article-hero img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 6px
+        }
+
+        .article-meta {
+            color: var(--muted);
+            margin: 10px 0;
+            font-size: 14px
+        }
+
+        .article-body {
+            background: var(--card-bg);
+            padding: 22px;
+            border-radius: 6px;
+            box-shadow: 0 6px 18px rgba(15, 15, 15, 0.04)
+        }
+
+        .article-body p {
+            font-size: 17px;
+            color: #222;
+            line-height: 1.75;
+            margin-bottom: 14px
+        }
+
+        /* responsive */
+        @media (max-width: 1024px) {
+            .page-grid {
+                grid-template-columns: 1fr 320px
+            }
+
+            .left-col {
+                display: none
+            }
+        }
+
+        @media (max-width: 820px) {
+            .page-grid {
+                grid-template-columns: 1fr
+            }
+
+            .right {
+                order: 3
+            }
+
+            .center {
+                order: 1
+            }
+
+            .left-col {
+                order: 2;
+                display: none
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr
+            }
+
+            .lead img {
+                display: none
+            }
+
+            .lead .lead-text {
+                width: 100%
+            }
+
+            .mastrow {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px
+            }
+
+            .site-nav {
+                padding-left: 12px;
+                padding-right: 12px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- thin top bar -->
+    <div class="topbar">Breaking: Major policy talks underway — Live coverage</div>
+
+    <!-- masthead -->
+    <header class="masthead">
+        <div class="mastrow">
+            <div class="brand">NIPPON DAILY</div>
+            <div class="tools">
+                <div>Subscribe</div>
+                <div style="width:1px;height:22px;background:#eee;margin:0 8px"></div>
+                <div style="color:var(--muted)">Login</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- nav -->
+    <nav class="site-nav">
+        <a href="#">Top</a>
+        <a href="#">Japan</a>
+        <a href="#">World</a>
+        <a href="#">Business</a>
+        <a href="#">Opinion</a>
+        <a href="#">Culture</a>
+        <a href="#">Sports</a>
+        <a href="#">Multimedia</a>
+        <a href="#">Life</a>
+        <a href="#">More</a>
+    </nav>
+
+    <main class="container">
+        <div class="page-grid">
+
+            <!-- LEFT FEATURE -->
+            <aside class="left-col">
+                <div class="feature">
+                    <img src="https://source.unsplash.com/800x600/?feature,japan" alt="feature">
+                    <h2>Featured: The city reshapes itself after the quake</h2>
+                    <p>In-depth: how communities rebuild and what comes next for urban planning.</p>
+                </div>
+
+                <div style="height:18px"></div>
+
+                <div class="feature" style="padding:12px">
+                    <h3 style="font-size:16px;margin-bottom:8px">Editor's picks</h3>
+
+                    <div style="display:flex;flex-direction:column;gap:10px">
+                        <a href="article.html" style="text-decoration:none;color:#111">
+                            <strong>How Japan's startups are attracting global VC</strong>
+                            <div style="color:var(--muted);font-size:13px">Business · 2h ago</div>
+                        </a>
+
+                        <a href="article.html" style="text-decoration:none;color:#111">
+                            <strong>New museum opens in Kyoto</strong>
+                            <div style="color:var(--muted);font-size:13px">Culture · 5h ago</div>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CENTER MAIN -->
+            <section class="center">
+                <div class="lead">
+                    <img src="https://source.unsplash.com/1000x700/?city,japan" alt="">
+                    <div class="lead-text">
+                        <h1>Markets climb as optimism returns to Asia</h1>
+                        <p>Stocks across Asia rose today as investors digested strong corporate earnings and easing
+                            geopolitical tensions.</p>
+                        <div style="margin-top:12px;color:var(--muted);font-size:13px">By Staff Writer · Nov 15, 2025 ·
+                            Business</div>
+                    </div>
+                </div>
+
+                <div class="story-grid">
+                    <article class="card">
+                        <img src="https://source.unsplash.com/600x400/?technology" alt="">
+                        <h3><a href="article.html" style="color:inherit;text-decoration:none">AI firms accelerate in
+                                Tokyo</a></h3>
+                        <p>New funding rounds push research into commercial products.</p>
+                    </article>
+
+                    <article class="card">
+                        <img src="https://source.unsplash.com/600x400/?politics" alt="">
+                        <h3><a href="article.html" style="color:inherit;text-decoration:none">Diplomatic talks resume
+                                this week</a></h3>
+                        <p>Leaders plan a focused agenda to address trade and security.</p>
+                    </article>
+
+                    <article class="card">
+                        <img src="https://source.unsplash.com/600x400/?economy" alt="">
+                        <h3><a href="article.html" style="color:inherit;text-decoration:none">Retail sales show mixed
+                                signals</a></h3>
+                        <p>Consumers remain cautious despite higher wages.</p>
+                    </article>
+
+                    <article class="card">
+                        <img src="https://source.unsplash.com/600x400/?sports" alt="">
+                        <h3><a href="article.html" style="color:inherit;text-decoration:none">Championship final thrills
+                                fans</a></h3>
+                        <p>An upset win capped a dramatic season.</p>
+                    </article>
+                </div>
+
+                <div class="section-title">More from Japan</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div class="card" style="padding:10px">
+                        <h3>Local election insights</h3>
+                        <p style="color:var(--muted)">Analysis of shifting voter patterns.</p>
+                    </div>
+                    <div class="card" style="padding:10px">
+                        <h3>Technology: robotics in factories</h3>
+                        <p style="color:var(--muted)">How automation is changing jobs.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="right">
+                <div class="widget">
+                    <h4>Trending</h4>
+
+                    <div class="trending-item">
+                        <img src="https://source.unsplash.com/160x120/?breaking" alt="">
+                        <div>
+                            <div class="t-title">Government announces stimulus</div>
+                            <div class="t-meta">Politics · 1h ago</div>
+                        </div>
+                    </div>
+
+                    <div class="trending-item">
+                        <img src="https://source.unsplash.com/160x120/?market" alt="">
+                        <div>
+                            <div class="t-title">Markets: tech leads gains</div>
+                            <div class="t-meta">Business · 3h ago</div>
+                        </div>
+                    </div>
+
+                    <div class="trending-item">
+                        <img src="https://source.unsplash.com/160x120/?culture" alt="">
+                        <div>
+                            <div class="t-title">Festival draws record visitors</div>
+                            <div class="t-meta">Life · 5h ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h4>Sponsored</h4>
+                    <img src="https://source.unsplash.com/300x200/?ad" style="width:100%;border-radius:6px" alt="ad">
+                </div>
+
+            </aside>
+
+        </div> <!-- page-grid -->
+
+        <footer>
+            © 2025 Nippon Daily • This is a custom layout inspired by JapanTimes structure but fully original code.
+        </footer>
+
+    </main>
+</body>
+<script>
+
+</script>
+
+</html>
